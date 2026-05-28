@@ -1,0 +1,1167 @@
+Dựa trên database bạn vừa làm: có `words` 7.020 từ, `word_examples` 14.696 câu ví dụ, `word_collocations` 12.154 cụm từ, `grammar_points` 500 điểm ngữ pháp, `vstep_questions` 9 câu mẫu và bảng `reviews` đang để trống cho spaced repetition. Như vậy nền dữ liệu đã đủ để làm **MVP ứng dụng học tiếng Anh cá nhân theo hướng VSTEP B1 → B2**. 
+
+Dưới đây là bản đặc tả nên dùng.
+
+# Đặc tả ứng dụng học tiếng Anh cá nhân: VSTEP B2 Buddy
+
+## 1. Mục tiêu sản phẩm
+
+Ứng dụng giúp người học đang ở **giữa B1** tiến lên **B2 VSTEP** bằng cách học ít nhưng đều, có chọn lọc, không nhồi nhét.
+
+Triết lý chính:
+
+> Không biến app thành từ điển. Biến app thành “huấn luyện viên học mỗi ngày”.
+
+App phải giúp bạn trả lời 4 câu hỏi mỗi ngày:
+
+1. Hôm nay học gì?
+2. Từ nào quan trọng nhất?
+3. Từ này dùng trong câu VSTEP như thế nào?
+4. Mình đang yếu ở đâu và ngày mai nên học gì?
+
+---
+
+# 2. Đối tượng người dùng
+
+Người dùng chính là bạn:
+
+| Thuộc tính        | Mô tả                                                     |
+| ----------------- | --------------------------------------------------------- |
+| Trình độ hiện tại | Giữa B1                                                   |
+| Mục tiêu          | VSTEP B2                                                  |
+| Thời gian học     | 1–3 tiếng/ngày                                            |
+| Vấn đề thường gặp | Dễ nản, học từ rời rạc, biết nghĩa nhưng không dùng được  |
+| Nhu cầu           | Học nhanh, dễ nhớ, có ví dụ, có nhắc ôn, không bị quá tải |
+
+---
+
+# 3. Nguyên tắc thiết kế để không gây nản
+
+Ứng dụng **không được** tạo cảm giác như đang bị kiểm tra liên tục.
+
+## 3.1. Không ép học quá nhiều
+
+Mỗi ngày chỉ nên có:
+
+| Loại nhiệm vụ        |  Số lượng |
+| -------------------- | --------: |
+| Từ học sâu           |      3 từ |
+| Từ học nhanh         |  10–15 từ |
+| Từ cần ôn            |  10–25 từ |
+| Bài kỹ năng          | 1 bài nhỏ |
+| Thời lượng mỗi phiên | 5–15 phút |
+
+Không hiển thị kiểu:
+
+> Bạn còn 200 từ chưa học.
+
+Thay bằng:
+
+> Hôm nay chỉ cần hoàn thành 3 nhiệm vụ nhỏ.
+
+## 3.2. Không phạt quá nặng khi sai
+
+Khi người học sai, app không nên báo đỏ gay gắt. Nên dùng tone nhẹ:
+
+Sai ❌:
+
+> Wrong! You failed.
+
+Nên dùng ✅:
+
+> Gần đúng rồi. Câu này cần dùng “adaptable to change”, không dùng “adaptable with change”.
+
+## 3.3. Không làm mất streak gây ức chế
+
+Không nên có kiểu mất chuỗi ngày học là mất hết thành tựu.
+
+Nên có:
+
+| Cơ chế             | Mục đích                    |
+| ------------------ | --------------------------- |
+| Streak mềm         | Nghỉ 1 ngày vẫn có thể cứu  |
+| Recovery day       | Ngày học nhẹ để quay lại    |
+| Low-energy mode    | Hôm mệt chỉ học 5 phút      |
+| Skip sentence      | Bỏ qua câu ví dụ khó hiểu   |
+| Report bad example | Đánh dấu câu dịch tệ/câu lạ |
+
+---
+
+# 4. Chức năng chính
+
+## Module 1: Daily Mission
+
+Đây là màn hình quan trọng nhất.
+
+Mỗi ngày app tự tạo kế hoạch học:
+
+| Nhiệm vụ     | Nội dung                                     |
+| ------------ | -------------------------------------------- |
+| Core Words   | 3 từ B1/B2 ưu tiên cao                       |
+| Quick Words  | 10–15 từ học nhẹ                             |
+| Review       | Các từ đến hạn ôn                            |
+| Skill Sprint | 1 bài nhỏ Reading/Listening/Writing/Speaking |
+| Error Fix    | Sửa 1–3 lỗi cũ                               |
+
+Ví dụ màn hình:
+
+```text
+Today’s Mission
+
+1. Learn deeply: 3 words
+   compassionate, adaptable, outgoing
+
+2. Quick review: 12 words
+   improve, support, confident, efficient...
+
+3. Skill sprint:
+   Speaking Part 1 - Personality
+
+4. Error fix:
+   adaptable to change, not adaptable with change
+```
+
+Mục tiêu là người học mở app lên không cần nghĩ.
+
+---
+
+## Module 2: Word Learning
+
+Mỗi từ không chỉ hiển thị nghĩa. Phải hiển thị theo cấu trúc học thi.
+
+### Màn hình chi tiết từ
+
+Ví dụ với từ **adaptable**:
+
+```text
+adaptable /əˈdæptəbl/
+adj. dễ thích nghi
+
+CEFR: B2
+Topic: Work / Personality
+Priority: 87/100
+
+Meaning:
+dễ thích nghi, có khả năng thay đổi để phù hợp với hoàn cảnh mới
+
+Common phrases:
+- highly adaptable
+- adaptable to change
+- adaptable in a new environment
+
+B1 sentence:
+She is adaptable.
+
+B2 sentence:
+Employees need to be adaptable because the workplace is changing rapidly.
+
+Speaking sentence:
+I think I am quite adaptable because I can work well in different environments.
+
+Common mistake:
+❌ adaptable with change
+✅ adaptable to change
+```
+
+### Mỗi từ nên có 4 chế độ học
+
+| Chế độ         | Mục tiêu                    |
+| -------------- | --------------------------- |
+| Nhận diện      | Nhìn từ đoán nghĩa          |
+| Gợi nhớ        | Nhìn nghĩa đoán từ          |
+| Dùng trong câu | Điền từ vào câu             |
+| Tự sản xuất    | Tự viết/nói 1 câu với từ đó |
+
+Cấp độ học từ nên đi từ dễ đến khó:
+
+```text
+Know meaning → Recognize in sentence → Choose correct collocation → Write own sentence → Use in speaking
+```
+
+---
+
+## Module 3: 3 Deep Words Method
+
+Vì bạn thích học **1 ngày 3 từ, mỗi từ 3 câu**, app nên giữ phương pháp này nhưng nâng cấp lên.
+
+Mỗi từ có 3 câu bắt buộc:
+
+| Loại câu       | Ví dụ                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| Câu dễ hiểu    | She is an adaptable person.                                                              |
+| Câu Writing B2 | In modern workplaces, employees need to be adaptable because technology changes rapidly. |
+| Câu Speaking   | I consider myself adaptable because I can adjust quickly to new situations.              |
+
+Sau khi học, app yêu cầu người dùng tự viết 1 câu.
+
+```text
+Now write your own sentence with “adaptable”.
+```
+
+Sau đó app lưu vào bảng `user_sentences`.
+
+---
+
+## Module 4: Quick Vocabulary
+
+Ngoài 3 từ học sâu, cần có 10–15 từ học nhanh mỗi ngày.
+
+Mục tiêu: tăng độ phủ từ vựng nhanh, nhưng không gây nặng.
+
+Một card quick word chỉ cần:
+
+```text
+efficient
+adj. hiệu quả
+
+Phrase:
+work efficiently
+
+Example:
+Technology helps people work more efficiently.
+```
+
+Nút phản hồi:
+
+| Nút         | Ý nghĩa                 |
+| ----------- | ----------------------- |
+| I know this | Đẩy lịch ôn xa hơn      |
+| Not sure    | Ôn lại gần              |
+| New to me   | Chuyển sang học sâu sau |
+
+---
+
+## Module 5: Spaced Repetition Review
+
+Bảng `reviews` hiện đang trống, rất phù hợp để làm phần này.
+
+Mỗi từ nên có trạng thái:
+
+| Trạng thái | Ý nghĩa                    |
+| ---------- | -------------------------- |
+| new        | Chưa học                   |
+| learning   | Đang học                   |
+| reviewing  | Đang ôn                    |
+| mastered   | Đã khá chắc                |
+| difficult  | Hay sai                    |
+| frozen     | Tạm ẩn vì quá khó/chưa cần |
+
+Khi ôn, người học chọn 4 nút:
+
+| Nút   | Lịch ôn                                   |
+| ----- | ----------------------------------------- |
+| Again | Ôn lại trong phiên hiện tại hoặc ngày mai |
+| Hard  | Ôn lại sau 1–2 ngày                       |
+| Good  | Ôn lại sau 3–7 ngày                       |
+| Easy  | Ôn lại sau 10–20 ngày                     |
+
+Không nên bắt người học gõ quá nhiều ngay từ đầu. Với từ mới, ưu tiên chọn đáp án/điền câu trước, sau đó mới bắt viết.
+
+---
+
+# 5. Module luyện kỹ năng VSTEP
+
+## 5.1. Speaking Practice
+
+Tập trung Speaking Part 1, Part 2, Part 3.
+
+### Speaking Part 1
+
+App đưa câu hỏi ngắn:
+
+```text
+Do you consider yourself an outgoing person?
+```
+
+App gợi ý khung trả lời:
+
+```text
+Answer directly → Explain → Example → Conclusion
+```
+
+Ví dụ:
+
+```text
+Yes, I do. I think I am quite outgoing because I enjoy meeting new people. 
+For example, when I joined a new class, I talked to my classmates and made friends quickly. 
+Therefore, being outgoing helps me communicate better.
+```
+
+### Speaking Part 2
+
+App đưa chủ đề:
+
+```text
+Describe a person you admire.
+```
+
+Gợi ý dùng từ hôm nay:
+
+```text
+compassionate
+hard-working
+responsible
+supportive
+```
+
+### Speaking Part 3
+
+App luyện câu hỏi sâu hơn:
+
+```text
+Why are soft skills important in modern workplaces?
+```
+
+Gợi ý cấu trúc:
+
+```text
+In my opinion, ...
+One reason is that ...
+For example, ...
+Therefore, ...
+```
+
+---
+
+## 5.2. Writing Practice
+
+Có 2 dạng chính:
+
+| Dạng           | Mục tiêu     |
+| -------------- | ------------ |
+| Writing Task 1 | Email/letter |
+| Writing Task 2 | Essay        |
+
+### Writing Task 1
+
+App cho đề:
+
+```text
+You borrowed a book from your friend and lost it. Write an email to apologize.
+```
+
+App gợi ý khung:
+
+```text
+Greeting
+Reason for writing
+Apology
+Solution
+Closing
+```
+
+### Writing Task 2
+
+App cho đề:
+
+```text
+Some people think technology makes people less sociable. Do you agree or disagree?
+```
+
+App gợi ý khung:
+
+```text
+Introduction
+Body 1: Main reason
+Body 2: Another reason / opposite view
+Conclusion
+```
+
+App nên có phần “nâng câu B1 lên B2”.
+
+Ví dụ:
+
+B1:
+
+```text
+Technology is useful. It helps people study.
+```
+
+B2:
+
+```text
+Technology plays an important role in education because it allows students to access learning materials more easily and study at their own pace.
+```
+
+---
+
+## 5.3. Reading Practice
+
+Không nên bắt làm bài dài ngay từ đầu.
+
+Chia thành 3 cấp:
+
+| Cấp              | Nội dung                     |
+| ---------------- | ---------------------------- |
+| Mini Reading     | 1 đoạn 100–150 từ, 3 câu hỏi |
+| Standard Reading | 1 passage, 8–10 câu hỏi      |
+| Mock Test        | Full reading section         |
+
+Loại câu hỏi cần có:
+
+| Question type         | Ý nghĩa                     |
+| --------------------- | --------------------------- |
+| Main idea             | Ý chính                     |
+| Detail                | Thông tin chi tiết          |
+| Inference             | Suy luận                    |
+| Vocabulary in context | Nghĩa của từ trong ngữ cảnh |
+| Reference             | Đại từ này chỉ ai/cái gì    |
+
+Sau khi sai, app không chỉ hiện đáp án. Phải hiện lý do:
+
+```text
+Bạn chọn B, nhưng đoạn 2 không nói về nguyên nhân chính.
+Đáp án đúng là C vì câu “...” thể hiện ý chính của đoạn.
+```
+
+---
+
+## 5.4. Listening Practice
+
+Nếu chưa có audio nhiều, trước mắt có thể làm bằng script trước.
+
+Chia thành:
+
+| Dạng               | Nội dung                   |
+| ------------------ | -------------------------- |
+| Dictation nhỏ      | Nghe/đọc 1 câu rồi điền từ |
+| Keyword listening  | Chọn keyword nghe được     |
+| Short conversation | Hội thoại ngắn             |
+| VSTEP listening    | Theo format đề             |
+
+Nếu chưa làm AI voice, có thể dùng Text-to-Speech để đọc câu ví dụ.
+
+---
+
+## 5.5. Grammar Practice
+
+Database đã có `grammar_points` 500 mục. Nên dùng grammar theo kiểu “cần gì học đó”, không học lan man.
+
+Mỗi grammar point gồm:
+
+```text
+Although + clause
+Despite + noun/V-ing
+
+Meaning:
+Dùng để diễn đạt sự tương phản.
+
+Example:
+Although the task was difficult, we completed it on time.
+Despite the difficult task, we completed it on time.
+
+Common mistake:
+❌ Despite it was raining
+✅ Although it was raining
+✅ Despite the rain
+```
+
+Bài tập nên ngắn:
+
+| Dạng            | Ví dụ                             |
+| --------------- | --------------------------------- |
+| Chọn câu đúng   | Although/Despite                  |
+| Sửa lỗi sai     | Despite it was raining            |
+| Viết lại câu    | Although → Despite                |
+| Áp dụng Writing | Viết 1 câu essay dùng cấu trúc đó |
+
+---
+
+# 6. Error Notebook
+
+Đây là module rất quan trọng để lên B2.
+
+App tự lưu lỗi sai của người học.
+
+## Các loại lỗi
+
+| Loại lỗi           | Ví dụ                                                                 |
+| ------------------ | --------------------------------------------------------------------- |
+| Spelling           | docter → doctor                                                       |
+| Grammar            | Tom easily to make friends → Tom easily made friends                  |
+| Collocation        | adaptable with change → adaptable to change                           |
+| Word choice        | outgoing candidate who loves meeting clients → enjoys meeting clients |
+| Sentence structure | Mary is outgoing she danced... → Mary is outgoing; she danced...      |
+
+Mỗi lỗi nên có:
+
+```text
+Original sentence
+Corrected sentence
+Error type
+Explanation in Vietnamese
+Review date
+```
+
+Màn hình Error Notebook:
+
+```text
+Your common mistakes this week:
+
+1. Collocation
+   ❌ adaptable with change
+   ✅ adaptable to change
+
+2. Verb form
+   ❌ Tom easily to make friends
+   ✅ Tom easily made friends
+
+3. Spelling
+   ❌ docter
+   ✅ doctor
+```
+
+---
+
+# 7. Thuật toán chọn từ mỗi ngày
+
+Không nên lấy ngẫu nhiên.
+
+Nên tính điểm:
+
+```text
+daily_score =
+priority_score
++ weakness_bonus
++ topic_bonus
++ due_review_bonus
+- fatigue_penalty
+```
+
+Giải thích:
+
+| Thành phần       | Ý nghĩa                              |
+| ---------------- | ------------------------------------ |
+| priority_score   | Điểm sẵn trong database              |
+| weakness_bonus   | Từ thuộc phần người học hay sai      |
+| topic_bonus      | Chủ đề đang học tuần này             |
+| due_review_bonus | Từ đến hạn ôn                        |
+| fatigue_penalty  | Tránh đưa quá nhiều từ khó liên tiếp |
+
+Ví dụ:
+
+```sql
+SELECT *
+FROM words
+WHERE cefr_level IN ('B1', 'B2')
+ORDER BY priority_score DESC
+LIMIT 3;
+```
+
+Nhưng bản tốt hơn nên ưu tiên chưa học:
+
+```sql
+SELECT w.*
+FROM words w
+LEFT JOIN reviews r ON w.id = r.word_id AND r.user_id = :user_id
+WHERE w.cefr_level IN ('B1', 'B2')
+  AND r.id IS NULL
+ORDER BY w.priority_score DESC
+LIMIT 3;
+```
+
+---
+
+# 8. Cần bổ sung database table
+
+Database hiện tại ổn, nhưng để làm app cá nhân cần thêm vài bảng.
+
+## 8.1. `users`
+
+```sql
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT,
+    target_level TEXT DEFAULT 'B2',
+    current_level TEXT DEFAULT 'B1',
+    daily_goal_minutes INTEGER DEFAULT 45,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## 8.2. `user_word_state`
+
+```sql
+CREATE TABLE user_word_state (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    word_id INTEGER NOT NULL,
+    status TEXT DEFAULT 'new',
+    familiarity_score INTEGER DEFAULT 0,
+    last_seen_at TEXT,
+    next_review_at TEXT,
+    wrong_count INTEGER DEFAULT 0,
+    correct_count INTEGER DEFAULT 0,
+    FOREIGN KEY (word_id) REFERENCES words(id)
+);
+```
+
+## 8.3. `user_sentences`
+
+```sql
+CREATE TABLE user_sentences (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    word_id INTEGER,
+    sentence TEXT NOT NULL,
+    corrected_sentence TEXT,
+    feedback_vi TEXT,
+    quality_score INTEGER,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (word_id) REFERENCES words(id)
+);
+```
+
+## 8.4. `mistakes`
+
+```sql
+CREATE TABLE mistakes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    skill TEXT,
+    mistake_type TEXT,
+    original_text TEXT,
+    corrected_text TEXT,
+    explanation_vi TEXT,
+    source_type TEXT,
+    source_id INTEGER,
+    review_count INTEGER DEFAULT 0,
+    next_review_at TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## 8.5. `study_sessions`
+
+```sql
+CREATE TABLE study_sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    session_type TEXT,
+    started_at TEXT,
+    ended_at TEXT,
+    duration_seconds INTEGER,
+    completed_items INTEGER DEFAULT 0,
+    mood TEXT,
+    difficulty_feedback TEXT
+);
+```
+
+## 8.6. `writing_submissions`
+
+```sql
+CREATE TABLE writing_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    task_type TEXT,
+    prompt TEXT,
+    essay_text TEXT,
+    feedback_vi TEXT,
+    estimated_level TEXT,
+    score_task_response REAL,
+    score_coherence REAL,
+    score_vocabulary REAL,
+    score_grammar REAL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## 8.7. `speaking_submissions`
+
+```sql
+CREATE TABLE speaking_submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    part TEXT,
+    prompt TEXT,
+    transcript TEXT,
+    feedback_vi TEXT,
+    fluency_score REAL,
+    vocabulary_score REAL,
+    grammar_score REAL,
+    pronunciation_score REAL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+---
+
+# 9. Các màn hình chính
+
+## 9.1. Home
+
+Nội dung:
+
+```text
+Xin chào, hôm nay học nhẹ thôi nhé.
+
+Today's Mission:
+[ ] 3 từ học sâu
+[ ] 12 từ học nhanh
+[ ] 15 từ ôn lại
+[ ] 1 speaking mini task
+
+Progress to B2:
+Vocabulary: 38%
+Grammar: 42%
+Speaking: 31%
+Writing: 28%
+Reading: 45%
+Listening: 30%
+```
+
+## 9.2. Learn Word
+
+Hiển thị:
+
+* Từ
+* IPA
+* Nghĩa tiếng Việt
+* CEFR level
+* Topic
+* Collocations
+* 3 câu ví dụ
+* Common mistake
+* Nút nghe phát âm
+* Nút tự viết câu
+
+## 9.3. Review
+
+Chỉ hiển thị card ngắn:
+
+```text
+adaptable
+
+What does it mean?
+A. dễ thích nghi
+B. chăm chỉ
+C. hướng ngoại
+D. nhân hậu
+```
+
+Sau đó nâng lên:
+
+```text
+Fill in the blank:
+Employees need to be _______ because technology changes every day.
+```
+
+## 9.4. Skill Practice
+
+Có 4 tab:
+
+```text
+Reading | Listening | Writing | Speaking
+```
+
+Mỗi tab có:
+
+```text
+Mini Practice
+Standard Practice
+Mock Test
+Mistake Review
+```
+
+## 9.5. Error Notebook
+
+Hiển thị lỗi theo nhóm:
+
+```text
+Grammar
+Vocabulary
+Collocation
+Spelling
+Speaking
+Writing
+```
+
+## 9.6. Progress
+
+Không nên chỉ hiện số ngày học. Nên hiện năng lực thật:
+
+```text
+Words mastered: 328
+B2 phrases learned: 92
+Writing mistakes reduced: 18%
+Speaking answers completed: 24
+Most difficult topics: Environment, Technology
+```
+
+---
+
+# 10. Gamification nhẹ, không trẻ con quá
+
+Không nên làm kiểu game quá lố. Nên dùng động lực nhẹ.
+
+| Tính năng     | Cách làm                                |
+| ------------- | --------------------------------------- |
+| Level         | B1 Foundation → B1+ → B2 Ready          |
+| Badge         | 7 days consistent, 100 words mastered   |
+| Daily mood    | Hôm nay học nhẹ / bình thường / học sâu |
+| Progress bar  | Theo kỹ năng                            |
+| Encouragement | Câu động viên ngắn                      |
+| Soft streak   | Cho phép cứu streak                     |
+| Boss battle   | Cuối tuần làm mini test                 |
+
+Ví dụ động viên:
+
+```text
+Bạn không cần học quá nhiều hôm nay. Chỉ cần hoàn thành 3 từ chính là đủ tốt rồi.
+```
+
+---
+
+# 11. Chế độ học theo năng lượng
+
+Để không nản, app nên hỏi:
+
+```text
+Hôm nay bạn còn bao nhiêu năng lượng?
+```
+
+Người dùng chọn:
+
+| Mode      | Nội dung              |
+| --------- | --------------------- |
+| 5 phút    | Chỉ ôn 5 từ           |
+| 15 phút   | 3 từ chính            |
+| 30 phút   | 3 từ + review         |
+| 60 phút   | Full daily mission    |
+| Deep work | Thêm Writing/Speaking |
+
+Đây là điểm rất quan trọng. Vì nếu ngày nào cũng ép full task, người học dễ bỏ.
+
+---
+
+# 12. Lộ trình 60 ngày trong app
+
+## Phase 1: Ngày 1–14 — B1 Repair
+
+Mục tiêu:
+
+* Sửa lỗi câu cơ bản
+* Ôn từ B1 quan trọng
+* Học collocation đơn giản
+* Làm quen Speaking Part 1
+
+Focus:
+
+```text
+Basic grammar
+Common verbs
+Daily topics
+Personal questions
+Short writing
+```
+
+## Phase 2: Ngày 15–30 — B1+ Expansion
+
+Mục tiêu:
+
+* Tăng từ B2 phổ biến
+* Luyện Reading mini
+* Luyện Writing Task 1
+* Speaking trả lời 45–60 giây
+
+Focus:
+
+```text
+Education
+Work
+Technology
+Health
+Travel
+Personality
+```
+
+## Phase 3: Ngày 31–45 — B2 Production
+
+Mục tiêu:
+
+* Viết essay đơn giản nhưng đúng cấu trúc
+* Nói có ví dụ và kết luận
+* Dùng được từ B2 trong câu thật
+
+Focus:
+
+```text
+Essay structure
+Opinion language
+Comparison
+Cause-effect
+Advantages-disadvantages
+```
+
+## Phase 4: Ngày 46–60 — VSTEP Exam Mode
+
+Mục tiêu:
+
+* Làm đề theo thời gian
+* Sửa lỗi cá nhân
+* Tối ưu chiến thuật phòng thi
+
+Focus:
+
+```text
+Mock test
+Error notebook
+Timed writing
+Speaking fluency
+Listening keywords
+```
+
+---
+
+# 13. API cần có
+
+Nếu làm backend, nên có các API này.
+
+## Vocabulary
+
+```http
+GET /api/words/today
+GET /api/words/:id
+GET /api/words/:id/examples
+GET /api/words/:id/collocations
+POST /api/words/:id/mark
+```
+
+## Review
+
+```http
+GET /api/reviews/due
+POST /api/reviews/answer
+GET /api/reviews/stats
+```
+
+## Sentences
+
+```http
+POST /api/user-sentences
+GET /api/user-sentences/history
+POST /api/user-sentences/:id/correct
+```
+
+## Mistakes
+
+```http
+GET /api/mistakes
+POST /api/mistakes
+PATCH /api/mistakes/:id/review
+```
+
+## Skills
+
+```http
+GET /api/vstep/questions?skill=speaking&level=B1
+POST /api/writing/submit
+POST /api/speaking/submit
+GET /api/reading/mini
+POST /api/reading/answer
+```
+
+## Progress
+
+```http
+GET /api/progress/overview
+GET /api/progress/weekly
+GET /api/progress/weaknesses
+```
+
+---
+
+# 14. Logic chống nhàm chán
+
+App nên trộn nhiều kiểu bài.
+
+Không học 20 card giống nhau liên tục.
+
+Một phiên 15 phút nên như này:
+
+```text
+1 phút: Warm-up
+4 phút: Học 1 từ sâu
+3 phút: Điền câu
+3 phút: Ôn từ cũ
+3 phút: Speaking mini
+1 phút: Kết thúc + khen nhẹ
+```
+
+Các kiểu bài nên xoay vòng:
+
+| Kiểu bài         | Ví dụ                  |
+| ---------------- | ---------------------- |
+| Flashcard        | Nhìn từ đoán nghĩa     |
+| Cloze test       | Điền từ vào chỗ trống  |
+| Sentence builder | Sắp xếp câu            |
+| Error correction | Sửa lỗi sai            |
+| Speaking prompt  | Trả lời miệng          |
+| Writing upgrade  | Nâng câu B1 lên B2     |
+| Matching         | Nối từ với collocation |
+| Mini quiz        | 5 câu nhanh            |
+
+---
+
+# 15. Data quality workflow
+
+Vì dữ liệu tổng hợp từ nhiều nguồn, cần có cơ chế kiểm duyệt.
+
+## Trạng thái nội dung
+
+Thêm field:
+
+```sql
+quality_status TEXT DEFAULT 'unverified'
+```
+
+Giá trị:
+
+| Trạng thái   | Ý nghĩa     |
+| ------------ | ----------- |
+| unverified   | Chưa kiểm   |
+| accepted     | Dùng tốt    |
+| needs_review | Cần xem lại |
+| rejected     | Không dùng  |
+
+## Người dùng có thể bấm:
+
+```text
+Câu này khó hiểu
+Dịch sai
+Ví dụ không tự nhiên
+Không phù hợp trình độ
+```
+
+Sau đó app không đưa câu đó ra nữa.
+
+---
+
+# 16. MVP nên làm trước
+
+Đừng làm full ngay. Bản đầu tiên nên có 6 chức năng:
+
+| Ưu tiên | Chức năng                        |
+| ------- | -------------------------------- |
+| 1       | Home Daily Mission               |
+| 2       | Học 3 từ sâu mỗi ngày            |
+| 3       | Quick vocabulary                 |
+| 4       | Review bằng spaced repetition    |
+| 5       | Error Notebook                   |
+| 6       | Speaking/Writing prompt đơn giản |
+
+Chưa cần làm ngay:
+
+| Chưa cần vội                    |
+| ------------------------------- |
+| AI chấm speaking bằng giọng nói |
+| Full mock test                  |
+| Mobile app                      |
+| Ranking với người khác          |
+| Game quá phức tạp               |
+
+---
+
+# 17. Definition of Done cho MVP
+
+MVP hoàn thành khi:
+
+```text
+Người dùng mở app lên thấy nhiệm vụ hôm nay.
+Người dùng học được 3 từ chính.
+Mỗi từ có nghĩa, IPA, collocation, 3 câu ví dụ.
+Người dùng làm review.
+App lưu đúng lịch ôn.
+App lưu lỗi sai.
+App hiển thị tiến độ.
+Người dùng có thể học trong 10–30 phút mà không thấy quá tải.
+```
+
+---
+
+# 18. Prompt cho Codex/AI Agent triển khai
+
+Bạn có thể dùng prompt này:
+
+```text
+Bạn là senior full-stack developer. Hãy xây dựng MVP ứng dụng học tiếng Anh cá nhân tên “VSTEP B2 Buddy” dựa trên database SQLite hiện có tại database/app_data.db.
+
+Mục tiêu ứng dụng:
+- Người dùng hiện ở giữa B1, muốn lên VSTEP B2.
+- App phải học dễ, nhanh, không nhàm chán, không gây nản.
+- Mỗi ngày có Daily Mission gồm: 3 từ học sâu, 10–15 từ học nhanh, review các từ đến hạn, và 1 bài kỹ năng nhỏ.
+
+Database hiện có:
+- words(id, word, lemma, pos, cefr_level, frequency_zipf, priority_score, topic, vietnamese_meaning, ipa, source)
+- word_examples(id, word_id, sentence_en, sentence_vi, level, source, is_verified)
+- word_collocations(id, word_id, phrase, translation, example)
+- grammar_points(id, title, cefr_level, explanation_vi, example)
+- vstep_questions(id, skill, part, question_type, prompt, options, answer, explanation_vi, level)
+- reviews(id, user_id, word_id, ease_factor, interval_days, next_review_at, correct_count, wrong_count)
+
+Yêu cầu chức năng MVP:
+1. Home Dashboard:
+   - Hiển thị nhiệm vụ hôm nay.
+   - Hiển thị tiến độ học B1 → B2.
+   - Có lựa chọn học 5 phút, 15 phút, 30 phút, 60 phút.
+
+2. Daily Words:
+   - Lấy 3 từ B1/B2 có priority_score cao nhất mà user chưa học.
+   - Mỗi từ hiển thị nghĩa tiếng Việt, IPA, CEFR, topic, collocations, 3 câu ví dụ.
+   - Có nút “I know”, “Not sure”, “Difficult”.
+
+3. Quick Vocabulary:
+   - Lấy 10–15 từ B1/B2 khác để học nhanh.
+   - Card ngắn, không quá nhiều thông tin.
+
+4. Review:
+   - Lấy các từ có next_review_at <= hôm nay.
+   - Có 4 nút Again, Hard, Good, Easy.
+   - Cập nhật interval_days, next_review_at, correct_count, wrong_count.
+
+5. Error Notebook:
+   - Cho phép lưu lỗi sai gồm original_text, corrected_text, mistake_type, explanation_vi.
+   - Hiển thị lỗi sai theo nhóm: grammar, spelling, collocation, vocabulary, sentence structure.
+
+6. User Sentences:
+   - Cho phép người dùng tự viết câu với từ mới.
+   - Lưu câu vào database.
+   - Có chỗ để sau này tích hợp AI correction.
+
+7. VSTEP Practice:
+   - Hiển thị câu hỏi từ bảng vstep_questions.
+   - Lọc theo skill: reading, listening, writing, speaking.
+   - Trước mắt chỉ cần hiển thị prompt, answer, explanation_vi.
+
+Yêu cầu UX:
+- Giao diện nhẹ nhàng, sạch, không gây áp lực.
+- Không dùng màu đỏ quá nhiều khi sai.
+- Không hiển thị quá nhiều nhiệm vụ cùng lúc.
+- Có lời động viên ngắn sau mỗi phiên học.
+- Có chế độ Low-energy mode cho ngày mệt.
+
+Yêu cầu kỹ thuật:
+- Backend có thể dùng FastAPI hoặc Node.js.
+- Frontend dùng React/Next.js.
+- Database dùng SQLite trước, thiết kế sao cho sau này chuyển PostgreSQL được.
+- Code rõ ràng, chia module: vocabulary, review, mistakes, progress, vstep.
+- Tạo thêm migration cho các bảng: users, user_word_state, user_sentences, mistakes, study_sessions.
+- Viết API REST rõ ràng.
+- Có seed user mặc định id = 1.
+
+Hãy tạo cấu trúc project, database migrations, API endpoints, giao diện MVP và logic review cơ bản.
+```
+
+---
+
+# 19. Kết luận thiết kế
+
+App này không nên đi theo hướng:
+
+> “Một kho từ vựng thật lớn.”
+
+Mà nên đi theo hướng:
+
+> “Mỗi ngày học đúng một lượng nhỏ, đúng trình độ, đúng mục tiêu VSTEP, có ôn lại, có sửa lỗi, có dùng được trong Speaking/Writing.”
+
+Với database hiện tại, bạn đã có phần lõi dữ liệu. Việc tiếp theo là xây **Daily Mission + Word Learning + Review + Error Notebook** trước. Đây là 4 phần giúp app thật sự có ích và không biến thành một cái từ điển khổng lồ gây nản.

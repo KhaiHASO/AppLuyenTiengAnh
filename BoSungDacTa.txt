@@ -1,0 +1,668 @@
+Đúng cảm giác của bạn đó: **app hiện tại đã có khung rất tốt**, nhưng mới là **MVP học từ vựng + luyện nhẹ**. Để kéo người đang **giữa B1 lên B2 VSTEP**, nó cần chuyển từ:
+
+> “App học tiếng Anh mỗi ngày”
+> sang
+> “Hệ thống huấn luyện B2 có đo trình độ, luyện 4 kỹ năng, sửa lỗi và mô phỏng thi thật.”
+
+Hiện tại app đã có Daily Mission, học sâu 3 từ, quick vocabulary, spaced repetition, error notebook và VSTEP Practice cơ bản. Nhưng phần VSTEP Practice mới chỉ có **9 câu hỏi mẫu**, AI Coach mới là dạng giả lập sửa một số lỗi đơn giản, chưa đủ để đánh giá năng lực thật. 
+
+VSTEP thật kiểm tra đủ 4 kỹ năng: Listening khoảng 40 phút với 35 câu, Reading 60 phút với 40 câu, Writing 2 bài trong 60 phút, Speaking khoảng 12 phút. ([Your Site NAME Goes HERE][1]) Còn B2 không chỉ là biết nhiều từ, mà phải hiểu được văn bản phức tạp, giao tiếp khá trôi chảy và viết rõ ràng về nhiều chủ đề. ([Portal][2])
+
+# 1. Cái còn thiếu lớn nhất
+
+## Hiện tại app đang mạnh ở “học từ”
+
+Những phần này ổn:
+
+| Module hiện có    | Đánh giá                            |
+| ----------------- | ----------------------------------- |
+| Daily Mission     | Tốt, giúp không bị ngợp             |
+| Deep Word Study   | Tốt, hợp cách học 3 từ/ngày         |
+| Quick Vocabulary  | Tốt để tăng độ phủ từ               |
+| Spaced Repetition | Cần thiết                           |
+| Error Notebook    | Rất nên giữ                         |
+| VSTEP Practice    | Có nhưng còn quá mỏng               |
+| AI Coach          | Ý tưởng tốt nhưng cần nâng cấp mạnh |
+
+Vấn đề là: **B2 không đạt bằng cách chỉ học từ**.
+
+B2 cần 4 năng lực:
+
+| Năng lực                | App hiện tại đã đủ chưa? |
+| ----------------------- | ------------------------ |
+| Nhận diện từ vựng       | Khá ổn                   |
+| Dùng từ trong câu       | Mới cơ bản               |
+| Làm bài thi đúng format | Chưa đủ                  |
+| Viết/nói đạt band B2    | Chưa đủ                  |
+
+# 2. Những module cần thêm để app thật sự kéo lên B2
+
+## A. Diagnostic Test — Bài kiểm tra đầu vào
+
+Cái này rất quan trọng.
+
+App cần biết bạn đang yếu ở đâu, chứ không thể ngày nào cũng đưa bài ngẫu nhiên.
+
+Cần thêm một bài test đầu vào gồm:
+
+| Kỹ năng    | Nội dung                    |
+| ---------- | --------------------------- |
+| Vocabulary | 30 câu từ vựng B1/B2        |
+| Grammar    | 25 câu ngữ pháp hay gặp     |
+| Reading    | 1 bài đọc ngắn + 10 câu     |
+| Listening  | 1 bài nghe ngắn + 10 câu    |
+| Writing    | 1 email ngắn hoặc paragraph |
+| Speaking   | 3 câu Part 1 đơn giản       |
+
+Sau đó app cho ra kết quả:
+
+```text
+Current estimate:
+Vocabulary: B1+
+Grammar: B1
+Reading: B1+
+Listening: B1-
+Writing: B1
+Speaking: B1
+
+Weak areas:
+1. Listening keywords
+2. Essay structure
+3. Collocations
+4. Verb forms
+```
+
+Không có Diagnostic thì app sẽ học hơi mù.
+
+---
+
+## B. B2 Skill Roadmap — Lộ trình theo từng kỹ năng
+
+App hiện tại có Daily Mission, nhưng chưa có **bản đồ lên B2**.
+
+Nên thêm màn hình:
+
+```text
+Your B2 Roadmap
+
+Vocabulary: 42%
+Grammar: 38%
+Reading: 45%
+Listening: 31%
+Writing: 28%
+Speaking: 33%
+Exam readiness: 29%
+```
+
+Mỗi kỹ năng cần có checklist riêng.
+
+### Vocabulary B2 Checklist
+
+```text
+[ ] 800 từ B1 cốt lõi
+[ ] 500 từ B2 phổ biến
+[ ] 300 collocations
+[ ] 100 academic phrases
+[ ] 50 topic phrases for VSTEP
+```
+
+### Writing B2 Checklist
+
+```text
+[ ] Viết được email 120–150 từ
+[ ] Viết được essay 250 từ
+[ ] Có mở bài/kết bài rõ
+[ ] Biết dùng linking words
+[ ] Biết nêu advantages/disadvantages
+[ ] Ít lỗi grammar nghiêm trọng
+```
+
+### Speaking B2 Checklist
+
+```text
+[ ] Trả lời Part 1 trong 30–45 giây
+[ ] Nói Part 2 trong 1.5–2 phút
+[ ] Trả lời Part 3 có lập luận
+[ ] Có ví dụ cá nhân
+[ ] Không dừng quá lâu
+[ ] Dùng được từ B2 tự nhiên
+```
+
+---
+
+## C. Writing Coach thật sự
+
+Hiện tại AI Coach mới sửa lỗi câu đơn giản. Để lên B2, app cần **Writing Coach theo rubric**.
+
+Nên chấm Writing theo 4 tiêu chí:
+
+| Tiêu chí      | Chấm gì                    |
+| ------------- | -------------------------- |
+| Task Response | Có trả lời đúng đề không   |
+| Coherence     | Bố cục, liên kết ý         |
+| Vocabulary    | Từ vựng, collocation       |
+| Grammar       | Câu đúng, đa dạng cấu trúc |
+
+Khi người dùng viết bài, app không chỉ sửa từng câu. Nó cần trả về:
+
+```text
+Estimated level: B1+
+Target: B2
+
+Strong points:
+- Ý chính rõ
+- Có ví dụ phù hợp
+
+Problems:
+- Câu còn ngắn
+- Lặp từ “important” quá nhiều
+- Thiếu linking words
+- Một số lỗi verb form
+
+Upgrade suggestion:
+B1 sentence:
+Technology is important. It helps students study.
+
+B2 version:
+Technology plays an important role in education because it allows students to access learning materials more easily and study at their own pace.
+```
+
+Cần thêm chức năng:
+
+| Chức năng Writing    | Mức độ cần |
+| -------------------- | ---------- |
+| Chấm email           | Bắt buộc   |
+| Chấm essay           | Bắt buộc   |
+| Gợi ý outline        | Bắt buộc   |
+| Nâng câu B1 → B2     | Rất nên có |
+| Lưu lỗi Writing      | Bắt buộc   |
+| Theo dõi lỗi lặp lại | Bắt buộc   |
+
+---
+
+## D. Speaking Coach
+
+Để B2, Speaking là phần rất dễ bị “ảo tưởng tiến bộ”. Nhìn từ thì biết, nhưng nói ra lại ngập ngừng.
+
+App nên có Speaking Coach gồm:
+
+| Chức năng        | Mô tả                               |
+| ---------------- | ----------------------------------- |
+| Speaking timer   | Canh 30 giây, 1 phút, 2 phút        |
+| Record answer    | Ghi âm câu trả lời                  |
+| Transcript       | Chuyển giọng nói thành chữ          |
+| Fluency check    | Đếm số lần ngập ngừng               |
+| Vocabulary check | Kiểm tra có dùng từ B2 không        |
+| Structure check  | Có answer → explain → example không |
+| Sample answer    | Cho câu mẫu vừa sức                 |
+
+Ví dụ với câu:
+
+```text
+Do you enjoy learning English?
+```
+
+App nên hướng dẫn:
+
+```text
+Your answer should include:
+1. Direct answer
+2. Reason
+3. Example
+4. Closing sentence
+```
+
+Sau khi nói, app phản hồi:
+
+```text
+Good:
+- You answered directly.
+- Your example was clear.
+
+Need improvement:
+- You repeated “I like” 4 times.
+- Try using “I am interested in...” or “I find it useful because...”
+- Your answer was 18 seconds. Try to speak for 35–45 seconds.
+```
+
+---
+
+## E. Listening Training, không chỉ Listening Test
+
+Nhiều app sai ở chỗ chỉ cho làm test nghe. Nhưng người B1 lên B2 cần **luyện nghe theo tầng**.
+
+Nên thêm 5 dạng luyện nghe:
+
+| Dạng             | Mục tiêu              |
+| ---------------- | --------------------- |
+| Keyword catching | Bắt từ khóa           |
+| Dictation        | Nghe chép câu ngắn    |
+| Shadowing        | Nghe và nhại lại      |
+| Speed control    | Nghe chậm → nghe thật |
+| VSTEP listening  | Làm bài theo format   |
+
+Ví dụ một bài nghe nên có 4 bước:
+
+```text
+Step 1: Nghe lấy ý chính
+Step 2: Chọn keyword nghe được
+Step 3: Làm câu hỏi
+Step 4: Xem transcript + học từ/cụm
+```
+
+Đừng cho người học nghe xong sai rồi thôi. Phải có phần:
+
+```text
+Why you missed it:
+- The speaker used “gonna” instead of “going to”
+- The answer was paraphrased
+- You focused on the wrong keyword
+```
+
+---
+
+## F. Reading Trainer
+
+Reading VSTEP không chỉ là đọc hiểu. Nó cần chiến thuật.
+
+App nên có các bài:
+
+| Dạng luyện            | Mục tiêu            |
+| --------------------- | ------------------- |
+| Skimming              | Đọc lấy ý chính     |
+| Scanning              | Tìm thông tin nhanh |
+| Main idea             | Chọn ý chính        |
+| Detail                | Tìm chi tiết        |
+| Inference             | Suy luận            |
+| Vocabulary in context | Đoán nghĩa từ       |
+| Reference             | Đại từ này chỉ gì   |
+
+Hiện tại nếu chỉ có trắc nghiệm đúng/sai thì chưa đủ. Cần có giải thích:
+
+```text
+Bạn sai vì chọn đáp án có từ giống trong bài, nhưng ý bị ngược.
+Đáp án đúng là C vì đoạn 3 nói rằng...
+```
+
+App nên lưu lỗi Reading:
+
+```text
+Reading mistake type:
+- Main idea
+- Detail
+- Inference
+- Vocabulary
+- Time pressure
+```
+
+Như vậy app mới biết bạn yếu “đọc chậm” hay “suy luận kém”.
+
+---
+
+## G. Mock Test Mode
+
+Đây là phần bắt buộc nếu muốn thi VSTEP.
+
+Cần có 3 chế độ:
+
+| Chế độ         | Mục tiêu           |
+| -------------- | ------------------ |
+| Mini Test      | 10–15 phút         |
+| Skill Test     | 1 kỹ năng đầy đủ   |
+| Full Mock Test | Gần giống thi thật |
+
+Ít nhất app nên có:
+
+```text
+Reading mock:
+40 câu / 60 phút
+
+Listening mock:
+35 câu / khoảng 40 phút
+
+Writing mock:
+2 tasks / 60 phút
+
+Speaking mock:
+3 parts / khoảng 12 phút
+```
+
+Sau mỗi mock test, app cần báo:
+
+```text
+Estimated VSTEP score:
+Reading: 6.2
+Listening: 5.5
+Writing: 5.8
+Speaking: 5.6
+
+Overall risk:
+Not B2-ready yet
+
+Main problems:
+1. Listening Part 3
+2. Writing Task 2 development
+3. Speaking Part 3 weak arguments
+```
+
+Mục tiêu B2 nên đặt mốc an toàn:
+
+| Kỹ năng   | Mốc nên đạt trước khi đi thi |
+| --------- | ---------------------------: |
+| Reading   |               65–70% trở lên |
+| Listening |               65–70% trở lên |
+| Writing   |          bài mẫu ổn định B2- |
+| Speaking  |   trả lời đủ ý, ít đứng hình |
+| Overall   | mock test ổn định quanh 6.0+ |
+
+---
+
+# 3. Cần tăng số lượng dữ liệu luyện thi
+
+Hiện tại database từ vựng rất ổn, nhưng `vstep_questions` mới có **9 câu** nên phần luyện thi chắc chắn bị sơ sài. 
+
+Nên mở rộng tối thiểu:
+
+| Loại dữ liệu              | Số lượng tối thiểu nên có |
+| ------------------------- | ------------------------: |
+| Speaking Part 1 questions |                   100 câu |
+| Speaking Part 2 topics    |                 50 chủ đề |
+| Speaking Part 3 questions |                   100 câu |
+| Writing Task 1 prompts    |                     50 đề |
+| Writing Task 2 prompts    |                     80 đề |
+| Reading mini passages     |                   100 bài |
+| Reading full passages     |                    40 bài |
+| Listening short items     |                   100 bài |
+| Listening full tests      |                  10–20 đề |
+| Grammar exercises         |             500–1.000 câu |
+| Collocation exercises     |                   500 câu |
+
+Không cần làm hết một lần. Nhưng muốn app thật sự giúp lên B2, phải có lượng bài đủ để luyện liên tục.
+
+---
+
+# 4. Cần thêm “B2 Phrase Bank”
+
+Từ vựng đơn lẻ chưa đủ. B2 cần cụm diễn đạt.
+
+Thêm bảng `phrase_bank`.
+
+Ví dụ:
+
+```sql
+CREATE TABLE phrase_bank (
+    id SERIAL PRIMARY KEY,
+    phrase TEXT NOT NULL,
+    meaning_vi TEXT,
+    function TEXT,
+    topic TEXT,
+    level TEXT,
+    example TEXT
+);
+```
+
+Các nhóm phrase cần có:
+
+| Function        | Ví dụ                         |
+| --------------- | ----------------------------- |
+| Giving opinion  | From my perspective, ...      |
+| Adding ideas    | In addition, ...              |
+| Giving examples | A clear example is that ...   |
+| Contrasting     | On the other hand, ...        |
+| Cause-effect    | This can lead to ...          |
+| Advantages      | One major benefit is that ... |
+| Disadvantages   | A possible drawback is ...    |
+| Conclusion      | To sum up, ...                |
+
+Đây là cái giúp Writing/Speaking lên level nhanh hơn học từ đơn.
+
+---
+
+# 5. Cần thêm “Topic System”
+
+VSTEP hay xoay quanh chủ đề quen thuộc. App nên học theo tuần.
+
+| Tuần | Chủ đề                         |
+| ---- | ------------------------------ |
+| 1    | Personal life, family, hobbies |
+| 2    | Education                      |
+| 3    | Work and career                |
+| 4    | Technology                     |
+| 5    | Health                         |
+| 6    | Environment                    |
+| 7    | Travel, culture, society       |
+| 8    | Full exam review               |
+
+Mỗi topic có:
+
+```text
+Core words
+Useful phrases
+Speaking questions
+Writing prompts
+Reading passage
+Listening script/audio
+Common ideas
+```
+
+Ví dụ topic **Technology**:
+
+```text
+Words:
+convenient, efficient, digital, online, privacy, distraction
+
+Phrases:
+play an important role
+access information easily
+communicate more conveniently
+spend too much time on screens
+
+Speaking:
+Do you often use technology?
+
+Writing:
+Some people think technology makes people less sociable. Do you agree?
+```
+
+---
+
+# 6. Cần thêm “Idea Bank” cho Writing/Speaking
+
+Người B1 lên B2 thường không bí tiếng Anh, mà bí **ý tưởng**.
+
+App nên có `idea_bank`.
+
+Ví dụ:
+
+| Topic       | Question                                | Ideas                                                                            |
+| ----------- | --------------------------------------- | -------------------------------------------------------------------------------- |
+| Technology  | Is technology good for students?        | access information, online courses, distraction, less face-to-face communication |
+| Environment | How can people protect the environment? | reduce plastic, use public transport, save electricity                           |
+| Education   | Should students study online?           | flexible, cheaper, less interaction, requires self-discipline                    |
+
+Khi người dùng gặp đề Writing/Speaking, app gợi ý:
+
+```text
+Useful ideas:
+1. Technology saves time.
+2. It helps students access free materials.
+3. However, it may reduce face-to-face communication.
+```
+
+Cái này giúp bạn đỡ nản vì không bị “không biết nói gì”.
+
+---
+
+# 7. Cần nâng cấp Error Notebook thành “Error Training”
+
+Hiện tại Error Notebook mới lưu lỗi. Nhưng để giỏi, app phải biến lỗi thành bài tập.
+
+Ví dụ bạn sai:
+
+```text
+❌ adaptable with change
+✅ adaptable to change
+```
+
+App tự tạo bài ôn:
+
+```text
+Fill in the blank:
+Employees need to be adaptable ___ change.
+A. with
+B. to
+C. for
+D. about
+```
+
+Hoặc:
+
+```text
+Correct the sentence:
+Tom easily to make friends with new colleagues.
+```
+
+Tức là lỗi sai phải quay lại Daily Mission.
+
+Cần thêm:
+
+| Chức năng           | Mục tiêu               |
+| ------------------- | ---------------------- |
+| Auto mistake quiz   | Biến lỗi thành câu hỏi |
+| Weekly error review | Cuối tuần ôn lỗi       |
+| Error frequency     | Lỗi nào lặp nhiều nhất |
+| Mastered mistake    | Đánh dấu đã sửa được   |
+
+---
+
+# 8. Cần hệ thống đo “B2 readiness”
+
+Không nên chỉ đo số từ đã học.
+
+Cần có chỉ số:
+
+```text
+B2 Readiness Score
+```
+
+Công thức gợi ý:
+
+```text
+B2 readiness =
+25% Vocabulary
++ 20% Reading
++ 20% Listening
++ 20% Writing
++ 15% Speaking
+```
+
+Ví dụ hiển thị:
+
+```text
+B2 Readiness: 47%
+
+You are improving, but not exam-ready yet.
+
+Weakest skill:
+Listening Part 3
+
+Next best action:
+Do 1 keyword listening task today.
+```
+
+Màn hình này sẽ làm app có cảm giác “huấn luyện thật”, không phải học linh tinh.
+
+---
+
+# 9. Nên ưu tiên làm gì tiếp theo?
+
+Theo mình, đừng làm thêm hiệu ứng UI nữa. Nên làm theo thứ tự này:
+
+| Ưu tiên | Việc cần làm                    | Vì sao                   |
+| ------- | ------------------------------- | ------------------------ |
+| P0      | Diagnostic Test                 | Biết người học yếu gì    |
+| P0      | B2 Roadmap theo 4 kỹ năng       | Có mục tiêu rõ           |
+| P0      | Mở rộng VSTEP question bank     | Hiện tại 9 câu quá ít    |
+| P0      | Writing Coach theo rubric       | B2 rất dễ rớt ở Writing  |
+| P1      | Speaking timer + transcript     | Tập phản xạ nói          |
+| P1      | Reading Trainer theo dạng lỗi   | Đọc nhanh và đúng hơn    |
+| P1      | Listening Trainer có transcript | Nghe phải được chữa lỗi  |
+| P1      | Error Training                  | Biến lỗi thành bài tập   |
+| P2      | Full Mock Test Mode             | Chuẩn bị thi thật        |
+| P2      | B2 phrase bank + idea bank      | Tăng chất lượng nói/viết |
+
+# 10. Đặc tả ngắn cho bản nâng cấp tiếp theo
+
+Bạn có thể yêu cầu agent làm bản v2 như này:
+
+```text
+Nâng cấp ứng dụng VSTEP B2 Buddy từ MVP học từ vựng thành hệ thống luyện thi B2.
+
+Các chức năng cần thêm:
+
+1. Diagnostic Test
+- Tạo bài kiểm tra đầu vào gồm vocabulary, grammar, reading, listening script, writing prompt, speaking prompt.
+- Lưu kết quả từng kỹ năng vào bảng user_skill_profile.
+- Ước lượng level hiện tại: B1-, B1, B1+, B2-.
+
+2. B2 Roadmap
+- Tạo dashboard hiển thị tiến độ từng kỹ năng: Vocabulary, Grammar, Reading, Listening, Writing, Speaking.
+- Hiển thị weakest skill và next best action mỗi ngày.
+
+3. VSTEP Question Bank Expansion
+- Tạo thêm bảng question_bank, reading_passages, listening_items, writing_prompts, speaking_prompts.
+- Mỗi câu hỏi có skill, part, topic, level, question_type, answer, explanation_vi.
+- Thêm dữ liệu mẫu tối thiểu:
+  + 100 speaking Part 1 questions
+  + 30 speaking Part 2 topics
+  + 50 writing Task 1 prompts
+  + 50 writing Task 2 prompts
+  + 30 reading mini passages
+  + 100 grammar questions
+
+4. Writing Coach
+- Cho phép người dùng nộp Writing Task 1/Task 2.
+- Chấm theo 4 tiêu chí: task response, coherence, vocabulary, grammar.
+- Trả về estimated level, lỗi chính, bản sửa gợi ý, câu B1 nâng lên B2.
+- Tự động lưu lỗi vào mistakes.
+
+5. Speaking Coach
+- Có timer cho Part 1, Part 2, Part 3.
+- Cho phép nhập transcript hoặc sau này ghi âm.
+- Chấm theo fluency, vocabulary, grammar, structure.
+- Gợi ý sample answer B2 vừa sức.
+
+6. Error Training
+- Tự động biến lỗi trong Error Notebook thành bài tập mới.
+- Đưa các lỗi hay sai quay lại Daily Mission.
+
+7. Mock Test Mode
+- Tạo mini test 15 phút, skill test, và full mock test.
+- Lưu điểm từng lần làm.
+- Hiển thị biểu đồ tiến bộ và B2 readiness score.
+
+Yêu cầu UX:
+- Không gây áp lực.
+- Có low-energy mode.
+- Không hiển thị quá nhiều task cùng lúc.
+- Ưu tiên học ít nhưng đúng trọng tâm.
+```
+
+# Kết luận thật lòng
+
+App hiện tại **không tệ**, ngược lại là nền rất tốt. Nhưng đúng là **chưa đủ để đạt B2**, vì nó mới giải quyết tốt phần:
+
+> học từ + ôn từ + ghi lỗi
+
+Còn để đạt B2, cần thêm 5 thứ bắt buộc:
+
+1. **Diagnostic Test** để biết yếu gì.
+2. **Question bank lớn hơn** để luyện thật.
+3. **Writing/Speaking Coach theo rubric** để nâng output.
+4. **Listening/Reading Trainer có chiến thuật** chứ không chỉ trắc nghiệm.
+5. **Mock Test + B2 readiness score** để biết khi nào đủ khả năng đi thi.
+
+Nói ngắn gọn: **đừng làm app đẹp hơn trước, hãy làm app “biết chẩn đoán – biết giao bài – biết sửa lỗi – biết đo khả năng thi B2”.**
+
+[1]: https://vstep.vnu.edu.vn/test-format/?utm_source=chatgpt.com "Test format - VSTEP - Trung tâm Khảo thí - ULIS-VNU,Hanoi"
+[2]: https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale?utm_source=chatgpt.com "Global scale - Table 1 (CEFR 3.3): Common Reference levels"

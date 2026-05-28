@@ -1,0 +1,225 @@
+Đúng, cái quan trọng nhất là **database**. Nếu bạn tự thiết kế phần mềm học tiếng Anh cho mục tiêu **B1 → B2 VSTEP**, mình khuyên bạn đừng bắt đầu bằng UI. Hãy xây **data layer** trước.
+
+## Bộ nguồn dữ liệu nên dùng
+
+| Mục đích                            | Nguồn nên dùng                            | Dùng để làm gì                                     | Ghi chú                                                                                                                                                             |
+| ----------------------------------- | ----------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Từ vựng theo level A1–B2            | **CEFR-J Vocabulary Profile**             | Lấy danh sách từ theo trình độ                     | Có file CSV khoảng 7.800 dòng; được dùng miễn phí cho nghiên cứu và thương mại nếu trích dẫn đúng. ([GitHub][1])                                                    |
+| Ngữ pháp theo level                 | **CEFR-J Grammar Profile**                | Gắn grammar point theo A1–B2                       | Cùng repo với CEFR-J, có grammar profile CSV. ([GitHub][1])                                                                                                         |
+| Nghĩa, loại từ, IPA, ví dụ, dạng từ | **Kaikki / Wiktextract từ Wiktionary**    | Làm dictionary database                            | Có JSONL, cập nhật thường xuyên; bản mình thấy lấy từ dump enwiktionary ngày 2026-05-01, file nén khoảng 2.5GB. ([Kaikki][2])                                       |
+| Câu ví dụ Anh–Việt                  | **Tatoeba**                               | Lấy câu ví dụ song ngữ                             | Tatoeba cho download, câu chữ theo CC BY 2.0 FR; audio có license riêng nên phải kiểm tra từng audio. ([Tatoeba][3])                                                |
+| Câu ví dụ Anh–Việt dễ lấy hơn       | **ManyThings English–Vietnamese Tatoeba** | Lấy sentence pairs đã hiển thị sẵn                 | Trang này ghi có 12.628 cặp câu Anh–Việt, lấy từ Tatoeba; nên dùng để tham khảo nhanh, còn build app thì lấy từ Tatoeba download gốc sẽ sạch hơn. ([ManyThings][4]) |
+| Tần suất từ                         | **wordfreq**                              | Ưu tiên từ phổ biến trước                          | Thư viện Python này cho tần suất từ trong hơn 40 ngôn ngữ và có thang Zipf dễ dùng để xếp độ quan trọng. ([PyPI][5])                                                |
+| Tần suất tiếng Anh giao tiếp        | **SUBTLEX-US**                            | Biết từ nào hay xuất hiện trong phim/phụ đề        | SUBTLEX-US dựa trên 51 triệu từ từ phụ đề Mỹ, có file tải về khoảng 74.286 từ. ([Universiteit Gent][6])                                                             |
+| Đồng nghĩa/trái nghĩa/quan hệ nghĩa | **WordNet / Open English WordNet**        | Làm chức năng synonym, word family, semantic map   | Princeton WordNet là lexical database lớn và có thể tải miễn phí; Open English WordNet phát hành dưới CC-BY 4.0. ([WordNet][7])                                     |
+| Phát âm máy đọc được                | **CMU Pronouncing Dictionary**            | Lấy phiên âm âm vị, stress, phục vụ luyện phát âm  | CMUdict là từ điển phát âm tiếng Anh miễn phí, phù hợp speech technology. ([GitHub][8])                                                                             |
+| Audio luyện nghe/phát âm            | **Mozilla Common Voice**                  | Dữ liệu giọng đọc, transcript                      | Common Voice là speech dataset mở; Mozilla công bố bản Common Voice 18 có hơn 30.000 giờ speech data dưới CC0. ([Mozilla Foundation][9])                            |
+| Chấm phát âm người học              | **speechocean762**                        | Dữ liệu người học phát âm tiếng Anh, có annotation | Dataset có 5.000 utterances từ 250 non-native speakers, được giới thiệu cho pronunciation assessment. ([arXiv][10])                                                 |
+| Format đề VSTEP                     | **ULIS-VNU VSTEP Test Format**            | Thiết kế module luyện thi đúng cấu trúc            | VSTEP.3-5 gồm Reading 60 phút/40 câu, Listening khoảng 40 phút/35 câu, Writing 2 tasks/60 phút, Speaking 3 phần/12 phút. ([Your Site NAME Goes HERE][11])           |
+| Đề mẫu VSTEP                        | **VSTEP Sample Test Level 3–5**           | Làm module mock test mẫu                           | Có sample test PDF Level 3–5; khi phân tích PDF nên tự trích câu hỏi để nhập database, không gom đề lậu trôi nổi.                                                   |
+
+## Combo database mình khuyên bạn dùng
+
+Với mục tiêu của bạn, mình sẽ chọn bộ này:
+
+**Bắt buộc:**
+
+1. **CEFR-J Vocabulary Profile**
+2. **CEFR-J Grammar Profile**
+3. **Tatoeba Anh–Việt**
+4. **Kaikki Wiktionary JSONL**
+5. **wordfreq hoặc SUBTLEX-US**
+6. **VSTEP official format + sample test**
+
+**Nâng cao sau:**
+
+1. **CMUdict** để luyện phát âm
+2. **Common Voice** để luyện nghe
+3. **WordNet** để gợi ý synonym/collocation
+4. **speechocean762** nếu muốn làm AI chấm phát âm
+
+## Database schema nên thiết kế
+
+Bạn có thể thiết kế PostgreSQL/MySQL kiểu này:
+
+### 1. `words`
+
+| Field              | Ví dụ               |
+| ------------------ | ------------------- |
+| id                 | 1                   |
+| word               | adaptable           |
+| lemma              | adaptable           |
+| pos                | adjective           |
+| cefr_level         | B2                  |
+| frequency_zipf     | 3.8                 |
+| priority_score     | 87                  |
+| topic              | personality / work  |
+| vietnamese_meaning | dễ thích nghi       |
+| ipa                | /əˈdæptəbl/         |
+| source             | CEFR-J + Wiktionary |
+
+### 2. `word_examples`
+
+| Field       | Ví dụ                                                                |
+| ----------- | -------------------------------------------------------------------- |
+| word_id     | 1                                                                    |
+| sentence_en | Employees need to be adaptable because technology changes every day. |
+| sentence_vi | Nhân viên cần dễ thích nghi vì công nghệ thay đổi mỗi ngày.          |
+| level       | B1/B2                                                                |
+| source      | Tatoeba / self-made / AI-reviewed                                    |
+| is_verified | true                                                                 |
+
+### 3. `word_collocations`
+
+| Field       | Ví dụ                                         |
+| ----------- | --------------------------------------------- |
+| word_id     | 1                                             |
+| phrase      | highly adaptable                              |
+| translation | rất dễ thích nghi                             |
+| example     | She is highly adaptable in a new environment. |
+
+### 4. `grammar_points`
+
+| Field          | Ví dụ                                                     |
+| -------------- | --------------------------------------------------------- |
+| id             | 1                                                         |
+| title          | Although / despite / in spite of                          |
+| cefr_level     | B1/B2                                                     |
+| explanation_vi | Cách diễn đạt tương phản                                  |
+| example        | Although the task was difficult, we completed it on time. |
+
+### 5. `vstep_questions`
+
+| Field          | Ví dụ                                    |
+| -------------- | ---------------------------------------- |
+| skill          | reading / listening / writing / speaking |
+| part           | Reading passage 1                        |
+| question_type  | main idea / detail / inference           |
+| prompt         | What is the main idea of the passage?    |
+| options        | A/B/C/D                                  |
+| answer         | B                                        |
+| explanation_vi | Vì đoạn 2 nhấn mạnh...                   |
+| level          | B1/B2/C1                                 |
+
+### 6. `reviews`
+
+| Field          | Ví dụ      |
+| -------------- | ---------- |
+| user_id        | 1          |
+| word_id        | 1          |
+| ease_factor    | 2.5        |
+| interval_days  | 3          |
+| next_review_at | 2026-05-31 |
+| correct_count  | 4          |
+| wrong_count    | 1          |
+
+## Cách biến dữ liệu thành app học nhanh B1 → B2
+
+App của bạn không nên chỉ là “từ điển”. Nó nên có 5 module:
+
+| Module            | Chức năng                                              |
+| ----------------- | ------------------------------------------------------ |
+| Vocabulary B1→B2  | Học từ theo CEFR + tần suất + chủ đề                   |
+| Sentence Builder  | Mỗi từ có 3 câu: dễ, VSTEP Writing, VSTEP Speaking     |
+| Spaced Repetition | Ôn lại từ theo thuật toán lặp ngắt quãng               |
+| VSTEP Practice    | Reading, Listening, Writing, Speaking theo format thật |
+| Error Notebook    | Lưu lỗi sai cá nhân: spelling, grammar, collocation    |
+
+## Cách xếp độ ưu tiên từ vựng
+
+Bạn đừng học từ theo alphabet. Hãy cho mỗi từ một điểm:
+
+> **priority_score = CEFR_score + frequency_score + VSTEP_topic_score + personal_error_score**
+
+Ví dụ:
+
+| Từ            | CEFR  | Tần suất | Chủ đề VSTEP     | Ưu tiên |
+| ------------- | ----- | -------: | ---------------- | ------: |
+| improve       | B1    |      cao | education/work   | rất cao |
+| adaptable     | B2    |      vừa | work/personality |     cao |
+| compassionate | B2    |      vừa | people/health    |     cao |
+| benevolent    | C1/C2 |     thấp | ít dùng          |    thấp |
+
+Với bạn đang giữa B1, app nên ưu tiên:
+
+> **B1 chắc + B2 phổ biến + cụm dùng được trong Speaking/Writing**
+
+Không nên nhồi quá nhiều C1/C2.
+
+## Lưu ý bản quyền rất quan trọng
+
+Không nên scrape nguyên dữ liệu từ Cambridge Dictionary, Oxford Learner’s Dictionary, Grammarly, Elsa, Prep, ZIM hoặc các sách PDF trôi nổi để nhét vào app. Những nguồn đó có thể dùng để học cá nhân, nhưng nếu đưa vào database phần mềm thì dễ vướng bản quyền.
+
+An toàn hơn là dùng:
+
+> **CEFR-J + Tatoeba + Wiktionary/Kaikki + WordNet + CMUdict + Common Voice**
+
+Đây là bộ đủ mạnh để bạn tự xây phần mềm riêng.
+
+## Stack kỹ thuật gợi ý
+
+Nếu bạn làm app cá nhân, mình khuyên:
+
+| Phần                | Công nghệ                                    |
+| ------------------- | -------------------------------------------- |
+| Database            | PostgreSQL                                   |
+| Backend             | FastAPI hoặc NestJS                          |
+| Frontend            | React / Next.js                              |
+| Mobile sau này      | Flutter                                      |
+| Search từ vựng      | PostgreSQL full-text search hoặc Meilisearch |
+| Import data         | Python scripts                               |
+| Flashcard algorithm | SM-2 / FSRS                                  |
+| Audio storage       | Local storage hoặc S3-compatible storage     |
+
+## Roadmap làm MVP
+
+Làm bản đầu tiên đừng quá tham. Chỉ cần:
+
+**Version 1: Vocabulary Core**
+
+* Import CEFR-J wordlist.
+* Gắn nghĩa tiếng Việt thủ công/AI review.
+* Lấy 3 câu ví dụ cho mỗi từ.
+* Có flashcard.
+* Có ôn tập theo ngày.
+* Có tag: education, work, technology, environment, health.
+
+**Version 2: VSTEP Mode**
+
+* Reading mini test.
+* Speaking prompt generator.
+* Writing task 1 email.
+* Writing task 2 essay.
+* Lưu lỗi sai và từ hay dùng.
+
+**Version 3: AI Coach**
+
+* Chấm câu ví dụ của bạn.
+* Sửa grammar.
+* Gợi ý câu B2 tự nhiên hơn.
+* Tạo bài luyện theo từ bạn hay sai.
+
+## Nguồn nên bắt đầu ngay
+
+Thứ tự tải/làm của bạn nên là:
+
+1. **CEFR-J Vocabulary Profile**
+2. **Tatoeba Anh–Việt**
+3. **wordfreq hoặc SUBTLEX-US**
+4. **Kaikki Wiktionary**
+5. **VSTEP sample + format chính thức**
+6. Sau đó mới thêm **CMUdict / Common Voice**
+
+Cách này sẽ giúp bạn có một app học đúng mục tiêu: **không học lan man, không học từ quá khó, tập trung kéo từ B1 lên B2 cho VSTEP**.
+
+[1]: https://github.com/openlanguageprofiles/olp-en-cefrj "GitHub - openlanguageprofiles/olp-en-cefrj: Open Language Profiles — English profile datasets from CEFR-J · GitHub"
+[2]: https://kaikki.org/dictionary/rawdata.html "Raw data downloads extracted from Wiktionary"
+[3]: https://tatoeba.org/en/downloads?utm_source=chatgpt.com "Download sentences"
+[4]: https://www.manythings.org/bilingual/vie/1.html?utm_source=chatgpt.com "English-Vietnamese Sentences from the Tatoeba Project ..."
+[5]: https://pypi.org/project/wordfreq/ "wordfreq · PyPI"
+[6]: https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus "SUBTLEXus — Department of Experimental Psychology — Ghent University"
+[7]: https://wordnet.princeton.edu/homepage?utm_source=chatgpt.com "WordNet"
+[8]: https://github.com/cmusphinx/cmudict?utm_source=chatgpt.com "cmusphinx/cmudict: CMU US English Dictionary"
+[9]: https://www.mozillafoundation.org/en/blog/common-voice-18-dataset-release/?utm_source=chatgpt.com "Common Voice 18 Dataset Release"
+[10]: https://arxiv.org/abs/2104.01378?utm_source=chatgpt.com "speechocean762: An Open-Source Non-native English Speech Corpus For Pronunciation Assessment"
+[11]: https://vstep.vnu.edu.vn/test-format/ "Test format - VSTEP - Trung tâm Khảo thí - ULIS-VNU,Hanoi"

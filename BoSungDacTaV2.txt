@@ -1,0 +1,515 @@
+Đúng rồi. Nhìn ảnh này thì app **đẹp**, nhưng đang bị vấn đề lớn: **nó giống dashboard quản trị hơn là “coach dẫn mình học”**.
+
+Hiện tại cảm giác là:
+
+> “Có nhiều module, thích gì thì bấm nấy.”
+
+Trong khi app học tiếng Anh để lên B2 phải tạo cảm giác:
+
+> “Hôm nay cứ đi theo 1 luồng này, học xong là biết mình tiến bộ ở đâu.”
+
+# Vấn đề chính của giao diện hiện tại
+
+## 1. Sidebar đang biến app thành nhiều chức năng rời rạc
+
+Bên trái có:
+
+* Daily Mission
+* Diagnostic Test
+* B2 Roadmap
+* Quick Learn
+* Spaced Review
+* Writing/Speaking Coach
+* Error Training
+* Phrase/Idea Bank
+* VSTEP Practice
+
+Nhìn thì đầy đủ, nhưng người học sẽ bị hỏi ngược lại:
+
+> “Ủa giờ tôi nên bấm cái nào trước?”
+
+Với người học dễ nản, càng nhiều lựa chọn càng dễ bỏ.
+
+---
+
+## 2. Daily Mission chưa phải là “luồng học”
+
+Hiện tại Daily Mission chỉ là checklist:
+
+* Học sâu 3 từ
+* Học nhanh 10 từ
+* Ôn tập
+* VSTEP Skill Sprint
+
+Nhưng nó chưa dẫn người học đi theo thứ tự.
+
+Nên sửa thành:
+
+```text
+Bắt đầu học hôm nay
+↓
+Bước 1: Ôn nhanh từ cũ
+↓
+Bước 2: Học 3 từ chính
+↓
+Bước 3: Dùng 3 từ đó đặt câu
+↓
+Bước 4: Luyện 1 kỹ năng VSTEP liên quan
+↓
+Bước 5: Tổng kết + lỗi cần sửa
+```
+
+Tức là không để người dùng tự chọn lung tung. App phải nói:
+
+> “Bấm nút này để học tiếp.”
+
+---
+
+## 3. Nút hành động chưa đủ rõ
+
+Mỗi task có nút nhỏ: “Học sâu”, “Học nhanh”, “Ôn tập”, “Đề mẫu”.
+
+Nhưng thiếu một nút chính thật lớn:
+
+```text
+Tiếp tục buổi học hôm nay
+```
+
+Hoặc:
+
+```text
+Bắt đầu Daily Flow 30 phút
+```
+
+Nút này phải là trung tâm của màn hình.
+
+---
+
+## 4. Lộ trình B2 bên phải còn hơi chung chung
+
+Nó ghi:
+
+> Từ vựng đã thuộc: 0/7020 từ
+> Khuyến nghị: Luyện Scanning và Vocabulary in context
+
+Nhưng người học sẽ hỏi:
+
+> “Rồi tôi bấm đâu để luyện Scanning?”
+
+Khuyến nghị phải đi kèm hành động:
+
+```text
+Khuyến nghị hôm nay:
+Bạn đang yếu Reading - Scanning.
+
+[ Luyện Scanning 10 phút ]
+```
+
+---
+
+# Cách sửa đúng: biến app thành “Guided Learning Flow”
+
+Thay vì thiết kế theo module, hãy thiết kế theo **hành trình học mỗi ngày**.
+
+## Cấu trúc mới nên là
+
+### Trang Home chỉ có 1 mục tiêu chính
+
+```text
+Hôm nay bạn học 30 phút
+
+Bước hiện tại:
+1/5 - Ôn lại từ cũ
+
+[ Bắt đầu học ]
+```
+
+Bên dưới mới hiện chi tiết.
+
+---
+
+# Wireframe gợi ý
+
+Nên đổi layout thành kiểu này:
+
+```text
+--------------------------------------------------
+Xin chào, hôm nay mình học nhẹ nhưng chắc nhé 👋
+
+Mục tiêu hôm nay: Hoàn thành 5 bước trong 30 phút
+Trạng thái: B1- → B1 → B1+ → B2-
+
+[ TIẾP TỤC HỌC HÔM NAY ]
+
+--------------------------------------------------
+
+Daily Flow
+
+✅ Bước 1: Warm-up Review
+Ôn 5 từ cũ để khởi động
+
+🔒 Bước 2: Learn 3 Core Words
+Học sâu 3 từ chính hôm nay
+
+🔒 Bước 3: Use the Words
+Viết/nói 1 câu với mỗi từ
+
+🔒 Bước 4: VSTEP Skill Sprint
+Luyện 1 kỹ năng liên quan
+
+🔒 Bước 5: Recap
+Xem lỗi sai và lịch ôn tiếp theo
+
+--------------------------------------------------
+
+Coach Recommendation
+
+Hôm nay nên tập trung:
+Reading - Vocabulary in context
+
+Lý do:
+Bạn hay sai câu đoán nghĩa từ trong ngữ cảnh.
+
+[ Luyện dạng này sau Daily Flow ]
+```
+
+Quan trọng: các bước sau nên **khóa nhẹ** cho đến khi hoàn thành bước trước. Không phải khóa cứng gây khó chịu, nhưng phải tạo luồng.
+
+---
+
+# Luồng học nên thiết kế lại như này
+
+## Flow 1: Lần đầu dùng app
+
+```text
+1. Welcome
+2. Diagnostic Test
+3. Xác định level hiện tại
+4. Chọn mục tiêu: B2 trong 60 ngày
+5. Tạo roadmap cá nhân
+6. Bắt đầu ngày học đầu tiên
+```
+
+Nếu chưa làm Diagnostic Test thì Home không nên hiện quá nhiều module. Nên hiện:
+
+```text
+Bạn cần làm bài kiểm tra đầu vào trước để app biết bạn yếu gì.
+
+[ Làm Diagnostic Test 15 phút ]
+```
+
+---
+
+## Flow 2: Mỗi ngày mở app
+
+```text
+1. Chọn năng lượng hôm nay
+2. App tạo Daily Plan
+3. Người học bấm “Start”
+4. App dẫn từng bước
+5. Kết thúc có recap
+6. Cập nhật progress
+```
+
+Không nên để người học tự nhảy vào Quick Learn, Review, Practice lung tung ngay từ đầu.
+
+---
+
+# Daily Mission nên đổi thành “Study Session”
+
+Hiện tại gọi là Daily Mission thì được, nhưng phần bên trong nên thành session.
+
+Ví dụ:
+
+```text
+Today's Study Session - 30 minutes
+
+Step 1: Review
+5 từ cần ôn
+
+Step 2: Learn
+3 từ chính: want, make, like
+
+Step 3: Practice
+Đặt câu với 3 từ
+
+Step 4: Skill
+Reading - Vocabulary in context
+
+Step 5: Recap
+Lưu lỗi sai và hẹn ôn
+```
+
+Sau khi người học bấm Start, chuyển sang màn hình học riêng, không còn sidebar gây phân tâm.
+
+---
+
+# Sidebar nên đổi vai trò
+
+Sidebar hiện tại đang là nơi người dùng chọn học. Không nên.
+
+Sidebar chỉ nên là **thư viện/phụ trợ**.
+
+Nên chia lại:
+
+## Nhóm chính
+
+```text
+Today
+Roadmap
+Mock Test
+Progress
+```
+
+## Nhóm phụ
+
+```text
+Vocabulary Bank
+Phrase Bank
+Error Notebook
+Settings
+```
+
+Không nên để 9 mục ngang hàng như hiện tại.
+
+Gợi ý sidebar mới:
+
+```text
+🏠 Today
+🧭 My B2 Roadmap
+🧪 Mock Test
+📊 Progress
+
+Library
+📚 Vocabulary
+💡 Phrase / Idea Bank
+📓 Error Notebook
+⚙️ Settings
+```
+
+Các module như Quick Learn, Spaced Review, VSTEP Practice không cần xuất hiện riêng ở sidebar nữa. Chúng nằm bên trong Daily Flow.
+
+---
+
+# Cách xử lý các module hiện có
+
+| Module hiện tại        | Nên đưa vào đâu              |
+| ---------------------- | ---------------------------- |
+| Quick Learn            | Bước 2 hoặc bonus cuối buổi  |
+| Spaced Review          | Bước 1 Warm-up               |
+| Writing/Speaking Coach | Bước 4 Skill Sprint          |
+| Error Training         | Bước 5 Recap hoặc cuối tuần  |
+| Phrase/Idea Bank       | Gợi ý trong Writing/Speaking |
+| VSTEP Practice         | Skill Sprint hoặc Mock Test  |
+| Diagnostic Test        | Chỉ hiện mạnh khi chưa làm   |
+| B2 Roadmap             | Trang riêng để xem tiến độ   |
+
+---
+
+# Thứ cần thêm để app có cảm giác “coach”
+
+## 1. Nút “Next Best Action”
+
+Mỗi màn hình nên có một hành động chính.
+
+Ví dụ:
+
+```text
+Next best action:
+Ôn 5 từ cũ trước khi học từ mới.
+
+[ Bắt đầu ôn tập ]
+```
+
+Sau khi xong:
+
+```text
+Tốt lắm. Giờ học 3 từ chính hôm nay.
+
+[ Tiếp tục ]
+```
+
+---
+
+## 2. Thanh tiến trình buổi học
+
+Thêm progress dạng:
+
+```text
+Daily Flow: 2/5 bước hoàn thành
+████████░░ 40%
+```
+
+Nó giúp người học thấy sắp xong, đỡ nản.
+
+---
+
+## 3. Recap cuối buổi
+
+Cuối buổi phải có màn hình tổng kết:
+
+```text
+Hôm nay bạn đã hoàn thành:
+
+✅ Ôn 5 từ cũ
+✅ Học 3 từ mới
+✅ Viết 3 câu ví dụ
+✅ Luyện 1 câu Reading
+
+Lỗi cần chú ý:
+- adaptable to change
+- make friends, not make friend
+
+Ngày mai app sẽ nhắc lại 4 từ.
+```
+
+Cái này tạo cảm giác học có kết quả.
+
+---
+
+# Vấn đề UI cụ thể trong ảnh
+
+## Nên sửa phần này
+
+Hiện tại:
+
+```text
+Nhiệm vụ hôm nay của bạn
+[ ] Học sâu 3 từ
+[ ] Học nhanh 10 từ
+[ ] Spaced Repetition
+[ ] VSTEP Skill Sprint
+```
+
+Nên đổi thành:
+
+```text
+Buổi học hôm nay - 30 phút
+
+Bước 1/5: Ôn lại từ cũ
+Bạn có 1 từ đến hạn ôn.
+
+[ Bắt đầu bước 1 ]
+
+Tiếp theo:
+2. Học 3 từ chính
+3. Viết câu với từ mới
+4. Luyện VSTEP
+5. Tổng kết
+```
+
+Đừng hiện tất cả task như checklist ngang hàng. Hãy hiện **bước hiện tại nổi bật**, các bước sau mờ hơn.
+
+---
+
+# Prompt cho Codex sửa lại luồng app
+
+Bạn có thể đưa prompt này cho agent:
+
+```text
+Hiện tại ứng dụng VSTEP Coach có nhiều module nhưng cảm giác rời rạc, người dùng phải tự chọn thích gì bấm nấy. Hãy refactor UX từ kiểu dashboard module-based sang guided learning flow.
+
+Mục tiêu:
+- Người học mở app lên biết ngay hôm nay phải làm gì.
+- Không để các module Quick Learn, Review, VSTEP Practice, Error Training xuất hiện như những lựa chọn rời rạc.
+- App phải dẫn người học theo từng bước học trong ngày.
+
+Yêu cầu thiết kế lại:
+
+1. Home / Today Page
+- Tạo nút CTA chính: “Tiếp tục buổi học hôm nay” hoặc “Bắt đầu Daily Flow”.
+- Hiển thị Daily Flow gồm 5 bước:
+  Step 1: Warm-up Review
+  Step 2: Learn 3 Core Words
+  Step 3: Use the Words
+  Step 4: VSTEP Skill Sprint
+  Step 5: Recap & Next Review
+- Chỉ step hiện tại được nhấn mạnh.
+- Các step sau hiển thị trạng thái locked/pending nhẹ, không gây khó chịu.
+- Có progress bar: “Daily Flow 1/5”.
+
+2. Study Session Page
+- Khi bấm Start, chuyển vào màn hình học tập riêng.
+- Ẩn hoặc giảm sự nổi bật của sidebar để tránh phân tâm.
+- Mỗi lần chỉ hiển thị một task.
+- Sau khi hoàn thành task, có nút “Tiếp tục bước tiếp theo”.
+- Không để người học phải tự quay lại sidebar.
+
+3. Daily Flow Logic
+- Nếu có từ đến hạn ôn: bắt đầu bằng Warm-up Review.
+- Sau đó học 3 từ chính.
+- Sau đó yêu cầu người dùng viết hoặc nói 1 câu với mỗi từ.
+- Sau đó đưa 1 bài VSTEP Skill Sprint liên quan đến weakness hoặc topic hôm nay.
+- Cuối cùng hiển thị Recap gồm:
+  + số từ đã học
+  + số từ đã ôn
+  + lỗi sai mới
+  + lịch ôn tiếp theo
+  + khuyến nghị ngày mai
+
+4. Sidebar Refactor
+- Rút gọn sidebar thành:
+  Today
+  B2 Roadmap
+  Mock Test
+  Progress
+  Library
+  Error Notebook
+  Settings
+- Di chuyển Quick Learn, Spaced Review, VSTEP Practice vào trong Daily Flow.
+- Phrase / Idea Bank chỉ là thư viện phụ hoặc được gợi ý khi học Writing/Speaking.
+
+5. Coach Recommendation
+- Khuyến nghị phải có nút hành động rõ ràng.
+- Ví dụ:
+  “Bạn đang yếu Vocabulary in context.”
+  Button: “Luyện 5 câu Vocabulary in context”
+- Không chỉ hiển thị lời khuyên chung chung.
+
+6. Visual UX
+- Làm nổi bật một hành động chính trên mỗi màn hình.
+- Không hiển thị quá nhiều card ngang hàng.
+- Card hiện tại dùng màu sáng hơn, card chưa tới dùng opacity thấp hơn.
+- Thêm progress bar và trạng thái step: completed, current, pending.
+- Sau mỗi bước có feedback nhẹ nhàng.
+
+7. Backend/Data
+- Tạo bảng daily_plans:
+  id, user_id, plan_date, energy_mode, current_step, status, created_at
+- Tạo bảng daily_plan_items:
+  id, daily_plan_id, step_order, item_type, title, payload_json, status, completed_at
+- Tạo API:
+  GET /api/today/plan
+  POST /api/today/plan/start
+  POST /api/today/plan/items/:id/complete
+  GET /api/today/plan/next
+  POST /api/today/plan/finish
+
+8. Definition of Done
+- Người dùng mở app, bấm một nút Start, sau đó được dẫn qua 5 bước học.
+- Không cần tự chọn module từ sidebar.
+- Sau khi học xong có màn hình Recap.
+- Daily Mission không còn là checklist rời rạc mà là một study flow có thứ tự.
+```
+
+---
+
+# Nói ngắn gọn
+
+Cảm giác rời rạc là đúng, vì app hiện tại đang tổ chức theo kiểu:
+
+> Module → người dùng tự chọn.
+
+Cần đổi sang:
+
+> Mục tiêu hôm nay → app dẫn từng bước → tổng kết → hẹn ngày mai.
+
+Bạn không cần thêm nhiều chức năng mới ngay. Việc cần làm trước là **đổi UX logic**:
+
+```text
+Dashboard rời rạc
+↓
+Guided Daily Flow
+```
+
+Khi đó app mới giống “coach học B2” chứ không phải một cái menu nhiều nút.
